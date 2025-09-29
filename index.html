@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>WebAR Image Tracking — MindAR + Three.js</title>
+
+  <!-- Import map: Three r152 + MindAR 1.2.5 -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.152.2/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.152.2/examples/jsm/",
+      "mindar-image-three": "https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%230ea5e9'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-size='28' fill='white'%3EAR%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>WebAR Image Tracking</h1>
+      <span class="badge" id="status">Pronto</span>
+    </header>
+
+    <section class="stage">
+      <div id="ar"></div>
+      <button class="fab" id="toggleDrawer" aria-label="Apri controlli">Controlli</button>
+    </section>
+
+    <aside id="drawer">
+      <!-- <div class="drawer-handle" aria-hidden="true"></div> -->
+      <!-- <div class="drawer-handle" aria-hidden="true"></div> -->
+ <!-- nuovo toggle inline -->
+  <button class="drawer-toggle" id="drawerToggleInline" aria-label="Apri/chiudi controlli" title="Apri/chiudi controlli">▲</button>
+      <!-- Sezione per caricare i .mind e i .glb -->
+      <div class="section">
+        <h3>File & contenuti</h3>
+        <div class="stack">
+          <div class="controls-grid">
+            <label for="targetSelect">Target</label>
+            <select id="targetSelect"></select>
+          </div>
+          <label>Targets (.mind) <input id="mindFiles" type="file" accept=".mind" multiple/></label>
+          <label>Modelli (.glb) <input id="glbFiles"  type="file" accept=".glb,.gltf" multiple/></label>
+          <small style="color:#9aa3af">Regola: <code>nome.mind</code> ↔ <code>nome.glb</code>. Built-in sempre presenti.</small>
+          <div class="toolbar">
+            <button class="btn primary block" id="btnStart">Start AR</button>
+            <button class="btn danger block"  id="btnStop">Stop</button>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Qui è la sezione per i comandi -->
+      <div class="section">
+        <h3>Trasformazioni</h3>
+        <div class="stack">
+          <div class="controls-grid"><label for="scale">Scala</label><div class="row"><input id="scale" type="range" min="0.05" max="1.00" step="0.01" value="0.20"/><span class="out" id="out-scale">0.20</span></div></div>
+          <div class="controls-grid"><label for="rotX">Rotazione X (°)</label><div class="row"><input id="rotX" type="range" min="-180" max="180" step="1" value="0"/><span class="out" id="out-rotX">0°</span></div></div>
+          <div class="controls-grid"><label for="rotY">Rotazione Y (°)</label><div class="row"><input id="rotY" type="range" min="-180" max="180" step="1" value="0"/><span class="out" id="out-rotY">0°</span></div></div>
+          <div class="controls-grid"><label for="rotZ">Rotazione Z (°)</label><div class="row"><input id="rotZ" type="range" min="-180" max="180" step="1" value="0"/><span class="out" id="out-rotZ">0°</span></div></div>
+          <div class="row">
+            <button class="btn ghost" id="btnFlip" title="Ruota 180° Y">Flip 180°</button>
+            <label style="gap:6px"><input id="faceCam" type="checkbox"/> Face camera</label>
+            <button class="btn ghost" id="btnReset" title="Reset trasformazioni">Reset</button>
+          </div>
+          <div class="controls-grid"><label for="posX">Offset X</label><div class="row"><input id="posX" type="range" min="-0.50" max="0.50" step="0.01" value="0"/><span class="out" id="out-posX">0.00</span></div></div>
+          <div class="controls-grid"><label for="posY">Offset Y</label><div class="row"><input id="posY" type="range" min="-0.50" max="0.50" step="0.01" value="0"/><span class="out" id="out-posY">0.00</span></div></div>
+          <div class="controls-grid"><label for="posZ">Offset Z</label><div class="row"><input id="posZ" type="range" min="-0.50" max="0.50" step="0.01" value="0.02"/><span class="out" id="out-posZ">0.02</span></div></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
